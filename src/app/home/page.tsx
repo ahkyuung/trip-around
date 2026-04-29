@@ -1,15 +1,18 @@
 "use client";
 
-import { useMemo } from "react";
+import { useState, useMemo } from "react";
+import type { Place } from "@/types";
 import { usePlaces } from "@/hooks/usePlaces";
 import { useFilterStore } from "@/stores/filterStore";
 import MapTopBar from "@/components/map/MapTopBar";
 import MapFilters from "@/components/map/MapFilters";
 import AndongMap from "@/components/map/AndongMap";
+import PlaceCardSheet from "@/components/map/PlaceCardSheet";
 
 const HomePage = () => {
   const { data: places = [] } = usePlaces();
   const { selectedCategories, selectedTravelerType } = useFilterStore();
+  const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
 
   // Compute dimmed pin IDs based on active filters
   const dimmedIds = useMemo(() => {
@@ -38,9 +41,15 @@ const HomePage = () => {
         <AndongMap
           places={places}
           dimmedIds={dimmedIds}
-          onPinClick={() => {}}
+          onPinClick={setSelectedPlace}
         />
       </div>
+      {selectedPlace && (
+        <PlaceCardSheet
+          place={selectedPlace}
+          onClose={() => setSelectedPlace(null)}
+        />
+      )}
     </div>
   );
 };
