@@ -1,0 +1,334 @@
+/* =====================================================================
+   TAMAGOTCHI DESIGN SYSTEM — TOKENS
+   Inspired by Tamagui v1.2.1. Colors are Radix-derived 12-step scales.
+   Signature accent: --purple-9 #9747FF (the literal Tamagui purple).
+   ===================================================================== */
+
+/* ---------- Fonts (loaded from Google Fonts in HTML <head>) ---------- */
+/* @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Silkscreen:wght@400;700&display=swap'); */
+
+:root {
+  /* ------- Type families ------- */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-display: 'Silkscreen', 'Inter', monospace; /* the indie-pixel accent */
+  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
+
+  /* ------- Type scale ------- */
+  --fs-3xs: 10px;
+  --fs-2xs: 12px;
+  --fs-xs:  13px;
+  --fs-sm:  14px;
+  --fs-md:  16px;
+  --fs-lg:  18px;
+  --fs-xl:  20px;
+  --fs-2xl: 24px;
+  --fs-3xl: 30px;
+  --fs-4xl: 36px;
+  --fs-5xl: 48px;
+  --fs-6xl: 60px;
+  --fs-7xl: 72px;
+  --fs-8xl: 96px;
+  --fs-9xl: 128px;
+
+  /* ------- Weights ------- */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-black: 900;
+
+  /* ------- Line heights ------- */
+  --lh-tight: 1.08;
+  --lh-snug: 1.25;
+  --lh-normal: 1.5;
+  --lh-loose: 1.7;
+
+  /* ------- Tracking ------- */
+  --tracking-tight: -0.01em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.04em;
+
+  /* ------- Semantic type roles ------- */
+  --display-font: var(--font-display);
+  --display-size: 80px;
+  --display-weight: 700;
+  --display-tracking: 0;
+
+  --h1-font: var(--font-sans); --h1-size: 60px;  --h1-weight: 900; --h1-lh: 1.08; --h1-tracking: -0.01em;
+  --h2-font: var(--font-sans); --h2-size: 48px;  --h2-weight: 900; --h2-lh: 1.1;  --h2-tracking: -0.01em;
+  --h3-font: var(--font-sans); --h3-size: 30px;  --h3-weight: 800; --h3-lh: 1.2;  --h3-tracking: -0.005em;
+  --h4-font: var(--font-sans); --h4-size: 24px;  --h4-weight: 700; --h4-lh: 1.25;
+  --h5-font: var(--font-sans); --h5-size: 20px;  --h5-weight: 700; --h5-lh: 1.3;
+  --h6-font: var(--font-sans); --h6-size: 16px;  --h6-weight: 700; --h6-lh: 1.4;
+  --p-font:  var(--font-sans); --p-size: 16px;   --p-weight: 400; --p-lh: 1.5;
+  --small-size: 13px;
+  --code-font: var(--font-mono); --code-size: 13px;
+  --eyebrow-font: var(--font-display); --eyebrow-size: 14px; --eyebrow-tracking: 0.04em;
+
+  /* ============================================================
+     COLOR — Radix-derived 12-step scales (light mode)
+     Steps: 1 app-bg, 2 subtle-bg, 3 ui, 4 ui-hover, 5 ui-active,
+            6 borders-subtle, 7 borders, 8 borders-hover,
+            9 solid (BRAND FILL), 10 solid-hover, 11 text-low,
+            12 text-high.
+     ============================================================ */
+
+  /* --- Purple (signature) --- */
+  --purple-1: #FEFCFE;  --purple-2: #FBF7FE;  --purple-3: #F7EDFE;
+  --purple-4: #F2E2FC;  --purple-5: #EAD5F9;  --purple-6: #E0C4F4;
+  --purple-7: #D1AFEC;  --purple-8: #BE93E4;  --purple-9: #9747FF;
+  --purple-10: #8B3DEF; --purple-11: #6E33C2; --purple-12: #402060;
+
+  /* --- Pink (secondary) --- */
+  --pink-1: #FFFCFE;  --pink-2: #FFF7FC;  --pink-3: #FEEAF6;
+  --pink-4: #FBDCEF;  --pink-5: #F6CDE8;  --pink-6: #EFBADD;
+  --pink-7: #E5A0CC;  --pink-8: #D982B7;  --pink-9: #E93D82;
+  --pink-10: #DC3478; --pink-11: #CD1D74; --pink-12: #651249;
+
+  /* --- Blue --- */
+  --blue-1: #FBFDFF;  --blue-2: #F4FAFF;  --blue-3: #E6F4FE;
+  --blue-4: #D5EFFF;  --blue-5: #C2E5FF;  --blue-6: #ACD8FC;
+  --blue-7: #8EC8F6;  --blue-8: #5EB1EF; --blue-9: #0090FF;
+  --blue-10: #0588F0; --blue-11: #0D74CE; --blue-12: #113264;
+
+  /* --- Teal --- */
+  --teal-1: #FAFEFD;  --teal-2: #F1FCFA;  --teal-3: #E0F8F3;
+  --teal-4: #CCF3EA;  --teal-5: #B8EAE0;  --teal-6: #A1DED2;
+  --teal-7: #83CDC1;  --teal-8: #53B9AB;  --teal-9: #12A594;
+  --teal-10: #0D9B8A; --teal-11: #008573; --teal-12: #0D3D38;
+
+  /* --- Green --- */
+  --green-1: #FBFEFC;  --green-2: #F2FCF5;  --green-3: #E9F9EE;
+  --green-4: #DDF3E4;  --green-5: #CCEBD7;  --green-6: #B4DFC4;
+  --green-7: #92CEAC;  --green-8: #5BB98C;  --green-9: #30A46C;
+  --green-10: #2B9A66; --green-11: #218358; --green-12: #193B2D;
+
+  /* --- Red --- */
+  --red-1: #FFFCFC;  --red-2: #FFF7F7;  --red-3: #FEEBEC;
+  --red-4: #FFDBDC;  --red-5: #FFCDCE;  --red-6: #FDBDBE;
+  --red-7: #F4A9AA;  --red-8: #EB8E90;  --red-9: #E5484D;
+  --red-10: #DC3E42; --red-11: #CE2C31; --red-12: #641723;
+
+  /* --- Yellow --- */
+  --yellow-1: #FDFDF9;  --yellow-2: #FFFCE8;  --yellow-3: #FFFAB8;
+  --yellow-4: #FFF394;  --yellow-5: #FFE770;  --yellow-6: #F3D768;
+  --yellow-7: #E4C767;  --yellow-8: #D5AE39;  --yellow-9: #FFE629;
+  --yellow-10: #F5D90A; --yellow-11: #946800; --yellow-12: #35290F;
+
+  /* --- Orange --- */
+  --orange-1: #FEFCFB;  --orange-2: #FFF7ED;  --orange-3: #FFEFD6;
+  --orange-4: #FFE0BB;  --orange-5: #FFD3A4;  --orange-6: #FFC182;
+  --orange-7: #F5AE73;  --orange-8: #EC9455;  --orange-9: #F76808;
+  --orange-10: #ED5F00; --orange-11: #BD4B00; --orange-12: #451E11;
+
+  /* --- Gray (neutral) --- */
+  --gray-1: #FCFCFC;  --gray-2: #F9F9F9;  --gray-3: #F0F0F0;
+  --gray-4: #E8E8E8;  --gray-5: #E0E0E0;  --gray-6: #D9D9D9;
+  --gray-7: #CECECE;  --gray-8: #BBBBBB;  --gray-9: #8D8D8D;
+  --gray-10: #838383; --gray-11: #646464; --gray-12: #202020;
+
+  /* --- Mauve (warm gray, default neutral for surfaces) --- */
+  --mauve-1: #FDFCFD;  --mauve-2: #FAF9FB;  --mauve-3: #F2EFF3;
+  --mauve-4: #EAE7EC;  --mauve-5: #E3DFE6;  --mauve-6: #DBD8E0;
+  --mauve-7: #D0CDD7;  --mauve-8: #BCBAC7; --mauve-9: #8E8C99;
+  --mauve-10: #84828E; --mauve-11: #65636D; --mauve-12: #211F26;
+
+  /* ============================================================
+     SEMANTIC ROLES (light mode)
+     ============================================================ */
+
+  /* Backgrounds */
+  --bg:           #FAFAF9;             /* warm near-white page */
+  --bg-elevated:  #FFFFFF;             /* cards, modals */
+  --bg-subtle:    var(--mauve-2);
+  --bg-muted:     var(--mauve-3);
+
+  /* Foregrounds */
+  --fg:           #1A1A1A;             /* deep charcoal, not pure black */
+  --fg-muted:     var(--mauve-11);
+  --fg-subtle:    var(--mauve-9);
+  --fg-on-accent: #FFFFFF;
+
+  /* Brand */
+  --accent:       var(--purple-9);
+  --accent-hover: var(--purple-10);
+  --accent-soft:  var(--purple-3);
+  --accent-fg:    var(--purple-12);
+  --accent-2:     var(--pink-9);
+
+  /* Borders */
+  --border:        var(--mauve-5);
+  --border-strong: var(--mauve-7);
+  --border-focus:  var(--purple-8);
+
+  /* Status */
+  --success:    var(--green-9);
+  --success-bg: var(--green-3);
+  --warning:    var(--yellow-9);
+  --warning-bg: var(--yellow-3);
+  --danger:     var(--red-9);
+  --danger-bg:  var(--red-3);
+  --info:       var(--blue-9);
+  --info-bg:    var(--blue-3);
+
+  /* Gradients (accents — never page bg) */
+  --grad-purple-pink: linear-gradient(135deg, #9747FF 0%, #E93D82 100%);
+  --grad-teal-blue:   linear-gradient(135deg, #12A594 0%, #0090FF 100%);
+  --grad-warm:        linear-gradient(135deg, #F76808 0%, #E93D82 100%);
+
+  /* ============================================================
+     SPACING — Tamagui ramp ($1 = 4px, $4 = 16px, $10 = 40px, …)
+     ============================================================ */
+  --space-0:    0px;
+  --space-0-5:  2px;
+  --space-1:    4px;
+  --space-1-5:  6px;
+  --space-2:    8px;
+  --space-2-5:  10px;
+  --space-3:    12px;
+  --space-3-5:  14px;
+  --space-4:    16px;
+  --space-5:    20px;
+  --space-6:    24px;
+  --space-7:    28px;
+  --space-8:    32px;
+  --space-9:    36px;
+  --space-10:   40px;
+  --space-12:   48px;
+  --space-14:   56px;
+  --space-16:   64px;
+  --space-20:   80px;
+  --space-24:   96px;
+  --space-32:   128px;
+
+  /* ============================================================
+     RADII
+     ============================================================ */
+  --radius-xs:   4px;
+  --radius-sm:   8px;
+  --radius-md:   10px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-2xl:  20px;
+  --radius-3xl:  28px;
+  --radius-full: 9999px;
+
+  /* ============================================================
+     SHADOWS — color-tinted, never pure gray
+     ============================================================ */
+  --shadow-xs: 0 1px 2px rgba(151, 71, 255, 0.06);
+  --shadow-sm: 0 2px 8px -2px rgba(151, 71, 255, 0.10),
+               0 1px 2px rgba(20, 14, 36, 0.04);
+  --shadow-md: 0 4px 20px -8px rgba(151, 71, 255, 0.18),
+               0 2px 6px -2px rgba(20, 14, 36, 0.06);
+  --shadow-lg: 0 12px 40px -12px rgba(151, 71, 255, 0.28),
+               0 4px 10px -4px rgba(20, 14, 36, 0.08);
+  --shadow-xl: 0 24px 60px -16px rgba(151, 71, 255, 0.30),
+               0 8px 16px -8px rgba(20, 14, 36, 0.10);
+
+  --shadow-pink: 0 8px 24px -8px rgba(233, 61, 130, 0.30);
+  --shadow-teal: 0 8px 24px -8px rgba(18, 165, 148, 0.28);
+
+  /* Press ring */
+  --ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--purple-8);
+
+  /* ============================================================
+     MOTION
+     ============================================================ */
+  --ease-spring:  cubic-bezier(0.16, 1, 0.3, 1);   /* the Tamagui spring */
+  --ease-out:     cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-in-out:  cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast:    120ms;
+  --dur-base:    180ms;
+  --dur-slow:    280ms;
+
+  /* ============================================================
+     LAYOUT
+     ============================================================ */
+  --container-sm:  640px;
+  --container-md:  768px;
+  --container-lg:  1024px;
+  --container-xl:  1200px;
+  --container-2xl: 1400px;
+  --gutter-page:   80px;
+  --nav-height:    64px;
+}
+
+/* =====================================================================
+   DARK MODE — overrides matching Figma's dark theme (rgb(28,28,28) bg,
+   rgb(40,40,40) cards, rgb(237,237,237) text, rgb(52,52,52) borders).
+   ===================================================================== */
+[data-theme="dark"], .dark {
+  --bg:          rgb(22, 22, 22);
+  --bg-elevated: rgb(28, 28, 28);
+  --bg-subtle:   rgb(34, 34, 34);
+  --bg-muted:    rgb(40, 40, 40);
+
+  --fg:           rgb(237, 237, 237);
+  --fg-muted:     rgb(163, 163, 163);
+  --fg-subtle:    rgb(112, 112, 112);
+  --fg-on-accent: #FFFFFF;
+
+  --border:        rgb(52, 52, 52);
+  --border-strong: rgb(80, 80, 80);
+  --border-focus:  var(--purple-8);
+
+  --accent:       #A663FF;            /* lifted purple for dark surfaces */
+  --accent-hover: #B879FF;
+  --accent-soft:  rgba(151, 71, 255, 0.16);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 2px 8px -2px rgba(0, 0, 0, 0.5),
+               0 0 0 1px rgba(151, 71, 255, 0.08);
+  --shadow-md: 0 6px 24px -8px rgba(0, 0, 0, 0.6),
+               0 0 0 1px rgba(151, 71, 255, 0.10);
+  --shadow-lg: 0 16px 48px -12px rgba(0, 0, 0, 0.7),
+               0 0 0 1px rgba(151, 71, 255, 0.12);
+}
+
+/* =====================================================================
+   SEMANTIC ELEMENT STYLES (opt-in via .ds-prose or scoped)
+   ===================================================================== */
+
+.ds-base {
+  font-family: var(--font-sans);
+  font-size:   var(--p-size);
+  line-height: var(--p-lh);
+  color:       var(--fg);
+  background:  var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.ds-prose h1, .h1 { font: var(--h1-weight) var(--h1-size)/var(--h1-lh) var(--h1-font); letter-spacing: var(--h1-tracking); color: var(--fg); }
+.ds-prose h2, .h2 { font: var(--h2-weight) var(--h2-size)/var(--h2-lh) var(--h2-font); letter-spacing: var(--h2-tracking); color: var(--fg); }
+.ds-prose h3, .h3 { font: var(--h3-weight) var(--h3-size)/var(--h3-lh) var(--h3-font); color: var(--fg); }
+.ds-prose h4, .h4 { font: var(--h4-weight) var(--h4-size)/var(--h4-lh) var(--h4-font); color: var(--fg); }
+.ds-prose h5, .h5 { font: var(--h5-weight) var(--h5-size)/var(--h5-lh) var(--h5-font); color: var(--fg); }
+.ds-prose h6, .h6 { font: var(--h6-weight) var(--h6-size)/var(--h6-lh) var(--h6-font); color: var(--fg); }
+.ds-prose p,  .p  { font: var(--p-weight)  var(--p-size)/var(--p-lh)  var(--p-font);  color: var(--fg); }
+.ds-prose small, .small { font-size: var(--small-size); color: var(--fg-muted); }
+.ds-prose code, .code { font: 500 var(--code-size)/1.5 var(--code-font); background: var(--bg-muted); padding: 2px 6px; border-radius: var(--radius-xs); }
+
+.eyebrow {
+  font-family: var(--eyebrow-font);
+  font-size: var(--eyebrow-size);
+  letter-spacing: var(--eyebrow-tracking);
+  color: var(--accent);
+  text-transform: lowercase;
+}
+
+.display {
+  font-family: var(--display-font);
+  font-size: var(--display-size);
+  font-weight: var(--display-weight);
+  line-height: 1.0;
+  color: var(--fg);
+}
+
+/* Focus ring everywhere */
+:where(button, a, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+  border-radius: inherit;
+}

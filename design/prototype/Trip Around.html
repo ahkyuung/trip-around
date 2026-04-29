@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trip Around — 안동 관광 웹앱</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<style>
+  html, body { height: 100%; }
+  body { display: flex; align-items: stretch; justify-content: center; }
+  #root { width: 100%; min-height: 100vh; }
+
+  /* Stage backdrop — gentle hanji */
+  .stage {
+    width: 100%; min-height: 100vh;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(217,164,65,0.10), transparent 50%),
+      radial-gradient(circle at 80% 90%, rgba(200,64,60,0.08), transparent 50%),
+      var(--andong-paper);
+    display: flex; flex-direction: column; align-items: center; gap: 32px;
+    padding: 40px 24px 80px;
+  }
+
+  .stage-row {
+    display: flex; gap: 32px; flex-wrap: wrap; justify-content: center; align-items: flex-start;
+    width: 100%; max-width: 1600px;
+  }
+
+  /* iPhone frame */
+  .phone {
+    width: 390px; height: 844px;
+    background: #1a1a1a;
+    border-radius: 56px;
+    padding: 12px;
+    box-shadow: 0 30px 80px -20px rgba(151, 71, 255, 0.25), 0 12px 30px -10px rgba(0,0,0,0.25);
+    position: relative;
+    flex: 0 0 auto;
+  }
+  .phone-screen {
+    width: 100%; height: 100%;
+    border-radius: 44px; overflow: hidden;
+    background: var(--bg);
+    position: relative;
+  }
+  .notch {
+    position: absolute; top: 24px; left: 50%; transform: translateX(-50%);
+    width: 110px; height: 32px; border-radius: 99px; background: #000; z-index: 100;
+  }
+  .home-indicator {
+    position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+    width: 130px; height: 4px; border-radius: 99px; background: rgba(0,0,0,0.4);
+    z-index: 100;
+  }
+  .status-bar {
+    position: absolute; top: 0; left: 0; right: 0; height: 50px; z-index: 90;
+    display: flex; align-items: flex-end; justify-content: space-between;
+    padding: 0 28px 6px;
+    font: 600 15px/1 -apple-system, system-ui, sans-serif; color: var(--fg);
+    pointer-events: none;
+  }
+  .status-bar .ind {
+    display: inline-flex; gap: 4px; align-items: center;
+  }
+
+  /* Desktop browser */
+  .browser {
+    width: 1280px; height: 820px;
+    background: var(--bg-elevated);
+    border-radius: 14px; overflow: hidden;
+    box-shadow: 0 40px 100px -30px rgba(151, 71, 255, 0.30), 0 16px 40px -16px rgba(0,0,0,0.20);
+    border: 1px solid var(--border);
+    flex: 0 0 auto;
+  }
+  .browser-bar {
+    height: 40px; background: var(--bg-muted); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 8px; padding: 0 14px;
+  }
+  .browser-bar .dot { width: 11px; height: 11px; border-radius: 99px; }
+  .browser-url {
+    flex: 1; height: 26px; margin-left: 12px; max-width: 480px;
+    background: var(--bg-elevated); border-radius: 7px;
+    display: flex; align-items: center; padding: 0 10px; gap: 6px;
+    font: 500 11px/1 var(--font-sans); color: var(--fg-muted);
+    border: 1px solid var(--border);
+  }
+  .browser-body { width: 100%; height: calc(100% - 40px); position: relative; }
+
+  /* Section labels */
+  .section-label {
+    width: 100%; max-width: 1600px;
+    display: flex; align-items: baseline; gap: 10px;
+    padding: 0 8px;
+  }
+  .section-label .num {
+    font: 700 18px/1 'Silkscreen', monospace; color: var(--andong-red);
+    letterSpacing: 0.06em;
+  }
+  .section-label h2 {
+    font: 800 22px/1 var(--font-serif); margin: 0;
+    letter-spacing: -0.03em; color: var(--fg);
+  }
+  .section-label p {
+    font: 400 12px/1.4 var(--font-sans); color: var(--fg-muted); margin: 0;
+    flex: 1;
+  }
+
+  /* Title block */
+  .hero {
+    width: 100%; max-width: 1100px; padding: 24px 8px 8px;
+  }
+  .hero h1 {
+    font: 900 64px/1 var(--font-serif); margin: 16px 0 0;
+    letter-spacing: -0.05em; color: var(--fg);
+  }
+  .hero .ko {
+    color: var(--andong-red);
+  }
+  .hero p {
+    font: 500 16px/1.5 var(--font-sans); color: var(--fg-muted); margin: 16px 0 0;
+    max-width: 600px;
+  }
+  .hero .meta {
+    display: flex; gap: 12px; align-items: center; margin-top: 20px;
+    font: 600 11px/1 'Silkscreen', monospace; letter-spacing: 0.08em;
+    color: var(--andong-ink);
+  }
+  .hero .meta span { padding: 6px 10px; border-radius: 99px; background: rgba(255,252,245,0.7); border: 1px solid var(--border); }
+  .hero .stripe-line { height: 4px; width: 80px;
+    background: linear-gradient(to right, var(--andong-red) 0 25%, var(--andong-gold) 25% 50%, var(--andong-sage) 50% 75%, var(--andong-indigo) 75% 100%); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="data.jsx"></script>
+<script type="text/babel" src="primitives.jsx"></script>
+<script type="text/babel" src="map.jsx"></script>
+<script type="text/babel" src="quiz.jsx"></script>
+<script type="text/babel" src="cards.jsx"></script>
+<script type="text/babel" src="screens.jsx"></script>
+<script type="text/babel" src="shell.jsx"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+
+<script type="text/babel" data-presets="env,react">
+const { useState, useEffect, useMemo } = React;
+
+const TWEAKS = /*EDITMODE-BEGIN*/{
+  "mapStyle": "illustrated",
+  "quizStyle": "cards",
+  "placeCard": "rich",
+  "threeDOverlay": "rich",
+  "festivalPulse": true,
+  "travelerType": "MZ",
+  "showDesktop": true,
+  "showMobile": true
+}/*EDITMODE-END*/;
+
+// Mobile flow state
+function MobileApp({ tweaks, initialStage }) {
+  // stages: 'quiz' | 'app' | '3d'
+  const [stage, setStage] = useState(initialStage || 'app');
+  const [type, setType] = useState(tweaks.travelerType);
+  const [tab, setTab] = useState('home');
+  const [selectedPlace, setSelectedPlace] = useState(null);
+  const [threeDPlace, setThreeDPlace] = useState(null);
+  const [duration, setDuration] = useState('1');
+  const [items, setItems] = useState(() => ITINERARY_TEMPLATES[`${tweaks.travelerType}_1`]);
+
+  // re-sync from tweak changes
+  useEffect(() => { setType(tweaks.travelerType); }, [tweaks.travelerType]);
+  useEffect(() => {
+    const key = `${type}_${duration}`;
+    if (ITINERARY_TEMPLATES[key]) setItems(ITINERARY_TEMPLATES[key]);
+  }, [type, duration]);
+
+  const handlePinClick = (p) => setSelectedPlace(p);
+  const handle3D = (p) => { setSelectedPlace(null); setThreeDPlace(p); };
+
+  return (
+    <div className="phone-screen">
+      <div className="status-bar">
+        <span>9:41</span>
+        <span className="ind">
+          <svg width="17" height="11" viewBox="0 0 17 11"><path d="M1 7h2v3H1zM5 5h2v5H5zM9 3h2v7H9zM13 1h2v9h-2z" fill="currentColor"/></svg>
+          <svg width="15" height="11" viewBox="0 0 15 11"><path d="M7.5 2C9.7 2 11.7 2.9 13 4.2L14 3.2C12.4 1.6 10 .5 7.5.5S2.6 1.6 1 3.2L2 4.2C3.3 2.9 5.3 2 7.5 2z" fill="currentColor"/><path d="M7.5 5c1.4 0 2.6.6 3.5 1.5l1-1C10.8 4.4 9.2 3.5 7.5 3.5S4.2 4.4 3 5.5l1 1c.9-.9 2.1-1.5 3.5-1.5z" fill="currentColor"/><circle cx="7.5" cy="9" r="1.5" fill="currentColor"/></svg>
+          <svg width="24" height="11" viewBox="0 0 24 11"><rect x="0.5" y="0.5" width="20" height="10" rx="2.5" stroke="currentColor" fill="none" opacity="0.4"/><rect x="2" y="2" width="17" height="7" rx="1.5" fill="currentColor"/></svg>
+        </span>
+      </div>
+
+      {stage === 'quiz' && (
+        <div style={{ height: '100%', paddingTop: 50 }}>
+          <Quiz style={tweaks.quizStyle} onDone={(t) => { setType(t); setStage('app'); }}/>
+        </div>
+      )}
+
+      {stage === 'app' && (
+        <div style={{ height: '100%', position: 'relative' }}>
+          <div style={{ height: '100%', paddingTop: 0, position: 'relative' }}>
+            {tab === 'home' && (
+              <div style={{ height: '100%', paddingTop: 50 }}>
+                <HomeShell
+                  tweaks={tweaks}
+                  type={type}
+                  setType={setType}
+                  onPlace={handlePinClick}
+                  on3D={handle3D}
+                  festivalPulse={tweaks.festivalPulse}
+                />
+              </div>
+            )}
+            {tab === 'festival' && (
+              <div style={{ height: '100%', paddingTop: 50 }}>
+                <FestivalTimeline currentMonth={5}/>
+              </div>
+            )}
+            {tab === 'plan' && (
+              <div style={{ height: '100%', paddingTop: 50 }}>
+                <Itinerary items={items} setItems={setItems} type={type}
+                  duration={duration} setDuration={setDuration}
+                  onPickPlace={() => setTab('home')}/>
+              </div>
+            )}
+            {tab === 'me' && (
+              <div style={{ height: '100%', paddingTop: 50 }}>
+                <MyPage type={type} onResetType={() => setStage('quiz')}/>
+              </div>
+            )}
+          </div>
+
+          <BottomNav tab={tab} setTab={setTab}/>
+
+          {/* Place sheet */}
+          {selectedPlace && (
+            <>
+              <div onClick={() => setSelectedPlace(null)} style={{
+                position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.35)', zIndex: 30,
+              }}/>
+              <div className="slide-up" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, zIndex: 31 }}>
+                <PlaceCard place={selectedPlace} variant={tweaks.placeCard}
+                  onClose={() => setSelectedPlace(null)}
+                  onAdd={() => {
+                    // add to first day
+                    const next = [...items];
+                    next[0] = { ...next[0], items: [...next[0].items, { time: '추가', placeId: selectedPlace.id, note: '' }] };
+                    setItems(next);
+                    setSelectedPlace(null);
+                    setTab('plan');
+                  }}
+                  on3D={() => handle3D(selectedPlace)}/>
+              </div>
+            </>
+          )}
+        </div>
+      )}
+
+      {threeDPlace && (
+        <div style={{ position: 'absolute', inset: 0, zIndex: 50 }}>
+          <ThreeDScene place={threeDPlace} overlay={tweaks.threeDOverlay}
+            onClose={() => setThreeDPlace(null)}/>
+        </div>
+      )}
+
+      <div className="home-indicator"/>
+    </div>
+  );
+}
+
+// Desktop view — three-pane: filters left, map center, list right
+function DesktopApp({ tweaks }) {
+  const [type, setType] = useState(tweaks.travelerType);
+  const [filter, setFilter] = useState('all');
+  const [selectedPlace, setSelectedPlace] = useState(null);
+  const [threeDPlace, setThreeDPlace] = useState(null);
+
+  useEffect(() => { setType(tweaks.travelerType); }, [tweaks.travelerType]);
+
+  const filtered = ANDONG_PLACES.filter(p => {
+    if (filter !== 'all' && p.cat !== filter) return false;
+    return true;
+  });
+
+  return (
+    <div style={{ height: '100%', display: 'flex', flexDirection: 'column', background: 'var(--bg)' }}>
+      {/* Top nav */}
+      <div style={{
+        height: 64, padding: '0 28px',
+        display: 'flex', alignItems: 'center', gap: 16,
+        background: 'var(--bg-elevated)', borderBottom: '1px solid var(--border)',
+        flex: '0 0 auto',
+      }}>
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
+          <span style={{ font: '900 24px/1 var(--font-serif)', color: 'var(--andong-red)', letterSpacing: '-0.04em' }}>安東</span>
+          <span style={{ font: '700 13px/1 Silkscreen, monospace', color: 'var(--fg)', letterSpacing: '0.06em' }}>TRIP AROUND</span>
+        </div>
+        <nav style={{ display: 'flex', gap: 4, marginLeft: 24 }}>
+          {['지도 탐색','축제·시즌','내 일정','마이페이지'].map((t, i) => (
+            <button key={t} style={{
+              padding: '7px 14px', borderRadius: 9999, border: 'none',
+              background: i === 0 ? 'var(--andong-red-soft)' : 'transparent',
+              color: i === 0 ? 'var(--andong-red)' : 'var(--fg-muted)',
+              font: '600 13px/1 var(--font-sans)', cursor: 'pointer',
+            }}>{t}</button>
+          ))}
+        </nav>
+        <div style={{ marginLeft: 'auto', display: 'flex', gap: 10, alignItems: 'center' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 12px', borderRadius: 99,
+            background: 'var(--bg-muted)', font: '500 12px/1 var(--font-sans)', color: 'var(--fg-muted)' }}>
+            <Ico d={I.search} size={14}/> 안동 어디로 갈까요?
+          </div>
+          <button style={{
+            padding: '8px 14px', borderRadius: 99, border: '1px solid var(--border)',
+            background: 'var(--bg-elevated)', color: 'var(--fg)',
+            font: '600 12px/1 var(--font-sans)', cursor: 'pointer',
+          }}>로그인</button>
+        </div>
+      </div>
+
+      <div style={{ flex: 1, display: 'flex', overflow: 'hidden' }}>
+        {/* Left filter rail */}
+        <div style={{ width: 240, padding: 20, borderRight: '1px solid var(--border)',
+          background: 'var(--bg-elevated)', overflow: 'auto' }}>
+          <Eyebrow>나의 유형</Eyebrow>
+          <div style={{ marginTop: 8, display: 'flex', flexDirection: 'column', gap: 6 }}>
+            {Object.values(TRAVELER_TYPES).map(t => (
+              <button key={t.id} onClick={() => setType(t.id)} style={{
+                padding: '10px 12px', borderRadius: 12,
+                border: `1px solid ${type === t.id ? t.color : 'var(--border)'}`,
+                background: type === t.id ? t.soft : 'transparent',
+                color: type === t.id ? t.color : 'var(--fg)',
+                font: '600 13px/1.2 var(--font-sans)', cursor: 'pointer',
+                display: 'flex', alignItems: 'center', gap: 10, textAlign: 'left',
+              }}>
+                <span style={{ fontSize: 18 }}>{t.icon}</span>
+                <span style={{ flex: 1 }}>
+                  <div style={{ font: '700 13px/1 var(--font-sans)' }}>{t.name}</div>
+                  <div style={{ font: '500 10px/1 var(--font-sans)', opacity: 0.7, marginTop: 2 }}>{t.label}</div>
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <div style={{ height: 1, background: 'var(--border)', margin: '20px 0' }}/>
+
+          <Eyebrow>카테고리</Eyebrow>
+          <div style={{ marginTop: 8, display: 'flex', flexDirection: 'column', gap: 4 }}>
+            {[
+              { id: 'all', ko: '전체', count: ANDONG_PLACES.length, icon: I.layers, color: 'var(--fg)' },
+              ...['spot','food','experience','history','stay'].map(c => ({
+                id: c, ko: CAT_META[c].ko, icon: CAT_META[c].icon, color: CAT_META[c].color,
+                count: ANDONG_PLACES.filter(p => p.cat === c).length,
+              }))
+            ].map(c => (
+              <button key={c.id} onClick={() => setFilter(c.id)} style={{
+                padding: '8px 12px', borderRadius: 10, border: 'none',
+                background: filter === c.id ? 'var(--bg-muted)' : 'transparent',
+                color: 'var(--fg)', cursor: 'pointer',
+                display: 'flex', alignItems: 'center', gap: 10, textAlign: 'left',
+                font: `${filter === c.id ? 700 : 500} 13px/1 var(--font-sans)`,
+              }}>
+                <span style={{ color: c.color }}><Ico d={c.icon} size={16}/></span>
+                <span style={{ flex: 1 }}>{c.ko}</span>
+                <span style={{ font: '500 11px/1 var(--font-sans)', color: 'var(--fg-muted)' }}>{c.count}</span>
+              </button>
+            ))}
+          </div>
+
+          <div style={{ height: 1, background: 'var(--border)', margin: '20px 0' }}/>
+
+          <Eyebrow>이번 달 축제</Eyebrow>
+          <div style={{ marginTop: 8, display: 'flex', flexDirection: 'column', gap: 6 }}>
+            {ANDONG_FESTIVALS.filter(f => [5, 6].includes(f.month)).map(f => (
+              <div key={f.id} style={{
+                padding: 10, borderRadius: 10, background: 'var(--bg)',
+                border: '1px solid var(--border)',
+                display: 'flex', gap: 8, alignItems: 'center',
+              }}>
+                <div style={{ width: 4, height: 32, background: f.color, borderRadius: 99 }}/>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div className="kr" style={{ font: '700 12px/1.2 var(--font-serif)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    {f.short}
+                  </div>
+                  <div style={{ font: '500 10px/1 var(--font-sans)', color: 'var(--fg-muted)', marginTop: 2 }}>
+                    {f.days}
+                  </div>
+                </div>
+                {f.status === 'live' && (
+                  <span className="pulse-gold" style={{ width: 8, height: 8, borderRadius: 99, background: 'var(--andong-gold)' }}/>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Center map */}
+        <div style={{ flex: 1, position: 'relative' }}>
+          <AndongMap style={tweaks.mapStyle}
+            activeFilter={filter} activeType={type}
+            places={filtered}
+            onPin={setSelectedPlace}
+            festivalPulse={tweaks.festivalPulse}/>
+
+          {selectedPlace && (
+            <div style={{
+              position: 'absolute', left: 24, bottom: 24, width: 380, zIndex: 10,
+            }}>
+              <PlaceCard place={selectedPlace} variant={tweaks.placeCard} mobile={false}
+                onClose={() => setSelectedPlace(null)}
+                onAdd={() => setSelectedPlace(null)}
+                on3D={() => { setThreeDPlace(selectedPlace); setSelectedPlace(null); }}/>
+            </div>
+          )}
+        </div>
+
+        {/* Right: list */}
+        <div style={{ width: 360, padding: 20, borderLeft: '1px solid var(--border)',
+          background: 'var(--bg-elevated)', overflow: 'auto' }}>
+          <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 14 }}>
+            <Eyebrow>place list</Eyebrow>
+            <span style={{ font: '500 12px/1 var(--font-sans)', color: 'var(--fg-muted)' }}>{filtered.length}곳</span>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            {filtered.slice(0, 8).map(p => (
+              <button key={p.id} onClick={() => setSelectedPlace(p)} style={{
+                padding: 12, borderRadius: 12, background: 'var(--bg)',
+                border: '1px solid var(--border)', cursor: 'pointer',
+                display: 'flex', gap: 10, alignItems: 'center', textAlign: 'left',
+              }}>
+                <div style={{ width: 48, height: 48, borderRadius: 10,
+                  background: `linear-gradient(135deg, ${CAT_META[p.cat].color}33, ${CAT_META[p.cat].color}11)`,
+                  display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 24,
+                  flex: '0 0 auto' }}>{p.img}</div>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <span className="kr" style={{ font: '700 13px/1.2 var(--font-serif)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.name}</span>
+                    {p.has3d && <span style={{ font: '700 8px/1 Silkscreen, monospace', padding: '2px 4px', background: 'var(--andong-ink)', color: 'var(--andong-gold)', borderRadius: 3, letterSpacing: '0.06em' }}>3D</span>}
+                  </div>
+                  <div style={{ font: '500 11px/1 var(--font-sans)', color: 'var(--fg-muted)', marginTop: 4 }}>{p.type}</div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 4, marginTop: 4 }}>
+                    <Stars value={p.rating} size={10}/>
+                    <span style={{ font: '600 11px/1 var(--font-sans)', color: 'var(--fg)' }}>{p.rating}</span>
+                  </div>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {threeDPlace && (
+        <div style={{ position: 'absolute', inset: 0, zIndex: 100 }}>
+          <ThreeDScene place={threeDPlace} overlay={tweaks.threeDOverlay}
+            onClose={() => setThreeDPlace(null)}/>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function App() {
+  const [tweaks, setTweak] = useTweaks(TWEAKS);
+
+  return (
+    <>
+      <div className="stage">
+        <div className="hero">
+          <div className="stripe-line"/>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 14 }}>
+            <span style={{ font: '700 11px/1 Silkscreen, monospace', color: 'var(--andong-red)', letterSpacing: '0.1em' }}>2026 한국관광공사 공모전</span>
+            <span style={{ width: 4, height: 4, borderRadius: 99, background: 'var(--fg-subtle)' }}/>
+            <span style={{ font: '500 11px/1 var(--font-sans)', color: 'var(--fg-muted)' }}>웹·앱 부문</span>
+          </div>
+          <h1>
+            <span className="ko">달빛 따라,</span><br/>
+            <span style={{ color: 'var(--fg)' }}>안동 여행</span>
+          </h1>
+          <p>안동의 축제·맛집·전통체험을 3D로 둘러보고, 나만의 일정을 만드는 관광 서비스. 한국관광공사 OpenAPI 기반.</p>
+          <div className="meta">
+            <span>NEXT.JS 15</span>
+            <span>R3F</span>
+            <span>KAKAO MAP</span>
+            <span>SUPABASE</span>
+          </div>
+        </div>
+
+        {tweaks.showMobile && (
+          <>
+            <div className="section-label">
+              <span className="num">01 ▸</span>
+              <h2>모바일 — 핵심 흐름</h2>
+              <p>온보딩 퀴즈 · 지도 탐색 · 축제 캘린더 · 일정 빌더 · 3D 체험. 모두 클릭됩니다.</p>
+            </div>
+            <div className="stage-row">
+              <div>
+                <div style={{ font: '600 11px/1 Silkscreen, monospace', color: 'var(--fg-muted)', marginBottom: 10, textAlign: 'center', letterSpacing: '0.06em' }}>QUIZ — 첫 방문</div>
+                <div className="phone">
+                  <div className="notch"/>
+                  <MobileApp tweaks={tweaks} initialStage="quiz"/>
+                </div>
+              </div>
+              <div>
+                <div style={{ font: '600 11px/1 Silkscreen, monospace', color: 'var(--fg-muted)', marginBottom: 10, textAlign: 'center', letterSpacing: '0.06em' }}>HOME — 지도 탐색</div>
+                <div className="phone">
+                  <div className="notch"/>
+                  <MobileApp tweaks={tweaks} initialStage="app"/>
+                </div>
+              </div>
+              <div>
+                <div style={{ font: '600 11px/1 Silkscreen, monospace', color: 'var(--fg-muted)', marginBottom: 10, textAlign: 'center', letterSpacing: '0.06em' }}>FESTIVAL + ITINERARY</div>
+                <div className="phone">
+                  <div className="notch"/>
+                  <MobileFestPlan tweaks={tweaks}/>
+                </div>
+              </div>
+            </div>
+          </>
+        )}
+
+        {tweaks.showDesktop && (
+          <>
+            <div className="section-label">
+              <span className="num">02 ▸</span>
+              <h2>데스크탑 — 지도 캔버스</h2>
+              <p>큰 화면을 활용한 3-pane 레이아웃. 좌: 필터, 중: 지도, 우: 리스트.</p>
+            </div>
+            <div className="browser">
+              <div className="browser-bar">
+                <span className="dot" style={{ background: '#FF5F56' }}/>
+                <span className="dot" style={{ background: '#FFBD2E' }}/>
+                <span className="dot" style={{ background: '#27C93F' }}/>
+                <div className="browser-url">
+                  <Ico d={I.globe} size={11}/> trip-around.kr/home
+                </div>
+              </div>
+              <div className="browser-body">
+                <DesktopApp tweaks={tweaks}/>
+              </div>
+            </div>
+          </>
+        )}
+      </div>
+
+      <TweaksPanel>
+        <TweakSection label="여행자 유형 (홈 추천 변경)"/>
+        <TweakRadio label="기본 유형" value={tweaks.travelerType}
+          options={['MZ','FAMILY','HISTORY']}
+          onChange={v => setTweak('travelerType', v)}/>
+
+        <TweakSection label="지도 스타일"/>
+        <TweakRadio label="Map style" value={tweaks.mapStyle}
+          options={['illustrated','minimal','topo']}
+          onChange={v => setTweak('mapStyle', v)}/>
+        <TweakToggle label="축제 펄스 표시" value={tweaks.festivalPulse}
+          onChange={v => setTweak('festivalPulse', v)}/>
+
+        <TweakSection label="온보딩 퀴즈"/>
+        <TweakRadio label="Quiz layout" value={tweaks.quizStyle}
+          options={['cards','minimal','storyboard']}
+          onChange={v => setTweak('quizStyle', v)}/>
+
+        <TweakSection label="장소 카드"/>
+        <TweakRadio label="Card layout" value={tweaks.placeCard}
+          options={['rich','compact','ticket']}
+          onChange={v => setTweak('placeCard', v)}/>
+
+        <TweakSection label="3D 체험 오버레이"/>
+        <TweakRadio label="Overlay UI" value={tweaks.threeDOverlay}
+          options={['minimal','rich','gameLike']}
+          onChange={v => setTweak('threeDOverlay', v)}/>
+
+        <TweakSection label="화면 표시"/>
+        <TweakToggle label="모바일" value={tweaks.showMobile}
+          onChange={v => setTweak('showMobile', v)}/>
+        <TweakToggle label="데스크탑" value={tweaks.showDesktop}
+          onChange={v => setTweak('showDesktop', v)}/>
+      </TweaksPanel>
+    </>
+  );
+}
+
+// Variant phone showing festival → plan flow on a tap
+function MobileFestPlan({ tweaks }) {
+  const [tab, setTab] = useState('festival');
+  const [type] = useState(tweaks.travelerType);
+  const [duration, setDuration] = useState('2');
+  const [items, setItems] = useState(() => ITINERARY_TEMPLATES[`${tweaks.travelerType}_2`] || ITINERARY_TEMPLATES.MZ_2);
+
+  useEffect(() => {
+    const key = `${type}_${duration}`;
+    if (ITINERARY_TEMPLATES[key]) setItems(ITINERARY_TEMPLATES[key]);
+  }, [type, duration]);
+
+  return (
+    <div className="phone-screen">
+      <div className="status-bar">
+        <span>9:41</span>
+        <span className="ind">
+          <svg width="17" height="11" viewBox="0 0 17 11"><path d="M1 7h2v3H1zM5 5h2v5H5zM9 3h2v7H9zM13 1h2v9h-2z" fill="currentColor"/></svg>
+          <svg width="24" height="11" viewBox="0 0 24 11"><rect x="0.5" y="0.5" width="20" height="10" rx="2.5" stroke="currentColor" fill="none" opacity="0.4"/><rect x="2" y="2" width="17" height="7" rx="1.5" fill="currentColor"/></svg>
+        </span>
+      </div>
+      <div style={{ height: '100%', position: 'relative' }}>
+        {tab === 'festival' && (
+          <div style={{ height: '100%', paddingTop: 50 }}>
+            <FestivalTimeline currentMonth={5}/>
+          </div>
+        )}
+        {tab === 'plan' && (
+          <div style={{ height: '100%', paddingTop: 50 }}>
+            <Itinerary items={items} setItems={setItems} type={type}
+              duration={duration} setDuration={setDuration}
+              onPickPlace={() => {}}/>
+          </div>
+        )}
+        <BottomNav tab={tab} setTab={setTab}/>
+      </div>
+      <div className="home-indicator"/>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

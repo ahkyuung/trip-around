@@ -1,0 +1,151 @@
+/* =====================================================================
+   Trip Around — globals.css
+   Drop into app/globals.css in your Next.js project.
+   Tailwind directives + base layer + Korean type setup.
+   ===================================================================== */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Fonts ---------- */
+/* In your root layout.tsx, prefer next/font for these.
+   This @import is here only as a fallback if you don't use next/font. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Silkscreen:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@400;500;700;900&display=swap');
+
+@layer base {
+  :root {
+    /* Andong palette as raw vars (for cases you can't use Tailwind classes) */
+    --andong-red:        #C8403C;
+    --andong-red-soft:   #F2DAD7;
+    --andong-stamp:      #B0322D;
+    --andong-indigo:     #1B3A57;
+    --andong-indigo-soft:#D7DEE8;
+    --andong-gold:       #D9A441;
+    --andong-gold-soft:  #F6E8C7;
+    --andong-sage:       #4A6B3A;
+    --andong-sage-soft:  #DAE3CB;
+    --andong-paper:      #F4ECDC;
+    --andong-paper-deep: #E9DFC8;
+    --andong-ink:        #2A2118;
+
+    /* Page defaults */
+    color-scheme: light;
+  }
+
+  html {
+    /* Korean text breaks better with this */
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  body {
+    @apply bg-bg text-fg font-kr antialiased;
+    /* Hanji texture — subtle radial warmth */
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(217,164,65,0.08), transparent 50%),
+      radial-gradient(circle at 80% 90%, rgba(200,64,60,0.06), transparent 50%);
+  }
+
+  /* Korean copy — Noto Sans KR for body, Noto Serif KR for headlines */
+  :lang(ko) h1, :lang(ko) h2, :lang(ko) h3,
+  .kr-display { @apply font-serif; }
+
+  /* Latin display utility (keep for English UI labels) */
+  .silkscreen { @apply font-display tracking-wider; }
+
+  /* Eyebrow label — Silkscreen, lowercase, with arrow */
+  .eyebrow {
+    @apply font-display text-2xs tracking-widest text-andong-red lowercase;
+  }
+  .eyebrow::before { content: '▸ '; }
+}
+
+@layer components {
+  /* ---------- Dancheong stripe — used on hero, dividers, cards ---------- */
+  .dancheong-stripe {
+    @apply h-1 w-20 bg-dancheong-stripe;
+  }
+
+  /* ---------- 도장 stamp — verified seal motif ---------- */
+  .stamp {
+    @apply inline-flex items-center justify-center w-11 h-11
+           bg-andong-stamp text-white font-serif font-bold text-lg
+           rounded-md;
+    transform: rotate(-6deg);
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.4);
+  }
+
+  /* ---------- Festival pulse dot ---------- */
+  .pulse-gold {
+    @apply animate-pulse-gold;
+  }
+
+  /* ---------- Card surfaces ---------- */
+  .card {
+    @apply bg-bg-elevated border border-border rounded-xl shadow-sm;
+  }
+  .card-paper {
+    @apply bg-bg border border-border rounded-xl;
+    /* Slightly darker hanji feel */
+    background-image: linear-gradient(180deg, rgba(255,255,255,0.4), transparent 30%);
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5
+           rounded-full font-medium text-sm
+           transition-all duration-base ease-spring;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-accent-fg hover:bg-accent-hover
+           shadow-sm hover:shadow-md;
+  }
+  .btn-secondary {
+    @apply btn bg-bg-elevated border border-border text-fg
+           hover:bg-bg-muted;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-fg hover:bg-bg-muted;
+  }
+
+  /* ---------- Chip / Tag ---------- */
+  .chip {
+    @apply inline-flex items-center gap-1 px-3 py-1
+           rounded-full bg-bg-muted text-fg-muted
+           text-2xs font-medium;
+  }
+  .chip-active {
+    @apply chip bg-accent-soft text-accent;
+  }
+
+  /* ---------- Mobile bottom nav ---------- */
+  .bottom-nav {
+    @apply fixed bottom-0 inset-x-0 h-16 bg-bg-elevated
+           border-t border-border flex items-center justify-around
+           pb-safe;
+  }
+}
+
+@layer utilities {
+  /* Korean line-break sanity — break only at spaces, not inside words */
+  .kr-break { word-break: keep-all; overflow-wrap: break-word; }
+
+  /* Safe area for iOS home indicator */
+  .pb-safe { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+
+  /* Hanji paper texture (subtle) */
+  .hanji {
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(217,164,65,0.10), transparent 50%),
+      radial-gradient(circle at 80% 90%, rgba(200,64,60,0.08), transparent 50%);
+    background-color: var(--andong-paper);
+  }
+}
+
+/* =====================================================================
+   PRINT / PDF ADJUSTMENTS (optional)
+   ===================================================================== */
+@media print {
+  .bottom-nav, .fixed { display: none !important; }
+}
