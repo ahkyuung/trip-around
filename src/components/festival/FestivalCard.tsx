@@ -1,5 +1,3 @@
-"use client";
-
 import type { Festival } from "@/types";
 
 interface FestivalCardProps {

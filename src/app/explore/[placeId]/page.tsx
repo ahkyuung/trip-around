@@ -1,17 +1,5 @@
-"use client";
-
-import { use } from "react";
-import dynamic from "next/dynamic";
 import Link from "next/link";
-
-const ExploreScene = dynamic(() => import("@/components/three/ExploreScene"), {
-  ssr: false,
-  loading: () => (
-    <div className="flex h-full w-full items-center justify-center bg-black text-white">
-      <p className="font-serif text-lg">로딩 중...</p>
-    </div>
-  ),
-});
+import ExploreSceneLoader from "@/components/three/ExploreSceneLoader";
 
 const PLACE_NAMES: Record<string, string> = {
   hahoe: "하회마을",
@@ -19,14 +7,14 @@ const PLACE_NAMES: Record<string, string> = {
   jjimdak: "안동찜닭골목",
 };
 
-const ExplorePage = ({ params }: { params: Promise<{ placeId: string }> }) => {
-  const { placeId } = use(params);
+const ExplorePage = async ({ params }: { params: Promise<{ placeId: string }> }) => {
+  const { placeId } = await params;
   const placeName = PLACE_NAMES[placeId] ?? placeId;
 
   return (
     <div className="relative h-full w-full">
       {/* 3D Scene */}
-      <ExploreScene placeId={placeId} />
+      <ExploreSceneLoader placeId={placeId} />
 
       {/* Back button overlay */}
       <Link
