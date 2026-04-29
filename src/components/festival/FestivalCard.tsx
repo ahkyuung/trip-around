@@ -35,10 +35,12 @@ const LiveCard = ({ festival }: { festival: Festival }) => (
     </p>
 
     <div className="mt-4 flex gap-3">
-      <button className="flex-1 rounded-xl bg-andong-ink px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-andong-ink/90">
+      {/* TODO: wire up navigation */}
+      <button disabled className="flex-1 rounded-xl bg-andong-ink px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-andong-ink/90 disabled:cursor-not-allowed disabled:opacity-60">
         상세 보기
       </button>
-      <button className="flex-1 rounded-xl bg-accent px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-hover">
+      {/* TODO: wire up calendar integration */}
+      <button disabled className="flex-1 rounded-xl bg-accent px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60">
         일정에 추가
       </button>
     </div>

@@ -6,7 +6,7 @@
 const TOUR_API_BASE = "https://apis.data.go.kr/B551011/KorService1";
 
 const getApiKey = (): string | null =>
-  process.env.NEXT_PUBLIC_TOUR_API_KEY ?? null;
+  process.env.TOUR_API_KEY ?? null;
 
 export const fetchTourPlaces = async (
   contentTypeId: number,

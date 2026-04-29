@@ -6,8 +6,6 @@ import type { Festival } from "@/types";
 import MonthRibbon from "@/components/festival/MonthRibbon";
 import FestivalCard from "@/components/festival/FestivalCard";
 
-const CURRENT_MONTH = new Date().getMonth(); // 0-11
-
 const computeDDay = (festival: Festival): number | null => {
   const now = new Date();
   const year = now.getFullYear();
@@ -23,8 +21,8 @@ const computeDDay = (festival: Festival): number | null => {
   return diff > 0 ? diff : null;
 };
 
-const categorize = (festivals: Festival[]) => {
-  const currentMonthNum = CURRENT_MONTH + 1;
+const categorize = (festivals: Festival[], currentMonth: number) => {
+  const currentMonthNum = currentMonth + 1;
   const thisMonth: Festival[] = [];
   const comingUp: Festival[] = [];
   const previous: Festival[] = [];
@@ -51,6 +49,7 @@ const categorize = (festivals: Festival[]) => {
 
 const FestivalClient = ({ initialFestivals }: { initialFestivals: Festival[] }) => {
   const { data: festivals = [], isLoading } = useFestivals(initialFestivals);
+  const CURRENT_MONTH = useMemo(() => new Date().getMonth(), []); // 0-11
   const [selectedMonth, setSelectedMonth] = useState(CURRENT_MONTH);
 
   const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
@@ -61,8 +60,8 @@ const FestivalClient = ({ initialFestivals }: { initialFestivals: Festival[] }) 
   );
 
   const { thisMonth, comingUp, previous } = useMemo(
-    () => categorize(festivals),
-    [festivals],
+    () => categorize(festivals, CURRENT_MONTH),
+    [festivals, CURRENT_MONTH],
   );
 
   // Signature festivals (shown in a special grid)

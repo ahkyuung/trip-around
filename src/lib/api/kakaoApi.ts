@@ -6,7 +6,7 @@
 const KAKAO_LOCAL_BASE = "https://dapi.kakao.com/v2/local";
 
 const getApiKey = (): string | null =>
-  process.env.NEXT_PUBLIC_KAKAO_REST_KEY ?? null;
+  process.env.KAKAO_REST_KEY ?? null;
 
 export interface KakaoSearchResult {
   place_name: string;

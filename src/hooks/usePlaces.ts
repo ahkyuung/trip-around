@@ -7,6 +7,7 @@ export const usePlaces = (initialData?: Place[]) =>
     queryKey: ["places"],
     queryFn: fetchPlaces,
     initialData,
+    ...(initialData && { initialDataUpdatedAt: Date.now() }),
   });
 
 export const usePlace = (id: string, initialData?: Place | null) =>
@@ -15,4 +16,5 @@ export const usePlace = (id: string, initialData?: Place | null) =>
     queryFn: () => fetchPlaceById(id),
     enabled: !!id,
     initialData: initialData ?? undefined,
+    ...(initialData && { initialDataUpdatedAt: Date.now() }),
   });

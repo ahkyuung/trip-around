@@ -7,4 +7,5 @@ export const useFestivals = (initialData?: Festival[]) =>
     queryKey: ["festivals"],
     queryFn: fetchFestivals,
     initialData,
+    ...(initialData && { initialDataUpdatedAt: Date.now() }),
   });
