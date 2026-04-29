@@ -23,8 +23,8 @@ const nextTimeSlot = (items: ItineraryItem[]): string => {
   return `${String(nextH).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
 };
 
-const ItineraryClient = () => {
-  const { data: places = [], isLoading } = usePlaces();
+const ItineraryClient = ({ initialPlaces }: { initialPlaces: Place[] }) => {
+  const { data: places = [], isLoading } = usePlaces(initialPlaces);
   const { currentItinerary, setItinerary, addItem, removeItem } = useItineraryStore();
   const { travelerType } = useQuizStore();
   const [duration, setDuration] = useState<1 | 2 | 3>(currentItinerary?.duration ?? 1);

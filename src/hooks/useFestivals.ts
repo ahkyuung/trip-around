@@ -1,5 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { fetchFestivals } from "@/lib/api/festivals";
+import type { Festival } from "@/types";
 
-export const useFestivals = () =>
-  useQuery({ queryKey: ["festivals"], queryFn: fetchFestivals });
+export const useFestivals = (initialData?: Festival[]) =>
+  useQuery({
+    queryKey: ["festivals"],
+    queryFn: fetchFestivals,
+    initialData,
+  });

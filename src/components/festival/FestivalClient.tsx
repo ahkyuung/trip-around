@@ -49,8 +49,8 @@ const categorize = (festivals: Festival[]) => {
   return { thisMonth, comingUp, previous };
 };
 
-const FestivalClient = () => {
-  const { data: festivals = [], isLoading } = useFestivals();
+const FestivalClient = ({ initialFestivals }: { initialFestivals: Festival[] }) => {
+  const { data: festivals = [], isLoading } = useFestivals(initialFestivals);
   const [selectedMonth, setSelectedMonth] = useState(CURRENT_MONTH);
 
   const sectionRefs = useRef<Record<string, HTMLElement | null>>({});

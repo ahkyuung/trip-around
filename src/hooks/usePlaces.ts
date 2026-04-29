@@ -1,8 +1,18 @@
 import { useQuery } from "@tanstack/react-query";
 import { fetchPlaces, fetchPlaceById } from "@/lib/api/places";
+import type { Place } from "@/types";
 
-export const usePlaces = () =>
-  useQuery({ queryKey: ["places"], queryFn: fetchPlaces });
+export const usePlaces = (initialData?: Place[]) =>
+  useQuery({
+    queryKey: ["places"],
+    queryFn: fetchPlaces,
+    initialData,
+  });
 
-export const usePlace = (id: string) =>
-  useQuery({ queryKey: ["places", id], queryFn: () => fetchPlaceById(id), enabled: !!id });
+export const usePlace = (id: string, initialData?: Place | null) =>
+  useQuery({
+    queryKey: ["places", id],
+    queryFn: () => fetchPlaceById(id),
+    enabled: !!id,
+    initialData: initialData ?? undefined,
+  });

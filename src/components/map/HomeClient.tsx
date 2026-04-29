@@ -8,8 +8,8 @@ import MapFilters from "@/components/map/MapFilters";
 import AndongMap from "@/components/map/AndongMap";
 import PlaceCardSheet from "@/components/map/PlaceCardSheet";
 
-const HomeClient = () => {
-  const { data: places = [] } = usePlaces();
+const HomeClient = ({ initialPlaces }: { initialPlaces: Place[] }) => {
+  const { data: places = [] } = usePlaces(initialPlaces);
   const { selectedCategories, selectedTravelerType } = useFilterStore();
   const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
 
