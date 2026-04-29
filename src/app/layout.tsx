@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Noto_Serif_KR, Silkscreen } from "next/font/google";
 import "./globals.css";
 import Providers from "@/components/common/Providers";
+import BottomNav from "@/components/common/BottomNav";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 const notoSerifKR = Noto_Serif_KR({ subsets: ["latin"], weight: ["400", "500", "700", "900"], variable: "--font-serif" });
@@ -16,7 +17,10 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
   return (
     <html lang="ko" className={`${inter.variable} ${notoSerifKR.variable} ${silkscreen.variable}`}>
       <body>
-        <Providers>{children}</Providers>
+        <Providers>
+          <main className="pb-16 md:pb-0">{children}</main>
+          <BottomNav />
+        </Providers>
       </body>
     </html>
   );
