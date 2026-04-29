@@ -1,0 +1,28 @@
+import type { Festival } from "@/types";
+
+export const ANDONG_FESTIVALS: Festival[] = [
+  { id: 'maskdance', name: '안동국제탈춤페스티벌', short: '탈춤축제', month: 9, days: '9.26 — 10.5',
+    where: '탈춤공원 일대', status: 'upcoming', color: 'var(--andong-red)',
+    blurb: '세계 가면극이 안동에 모이는 10일.', emoji: '🎭', signature: true, img: 'mask' },
+  { id: 'wolyeong-fest', name: '월영야행', short: '월영야행', month: 5, days: '5.16 — 5.18',
+    where: '월영교·법흥사지', status: 'live', color: 'var(--andong-indigo)',
+    blurb: '달빛 아래 안동의 밤을 걷다.', emoji: '🌕', signature: true, img: 'moon' },
+  { id: 'hahoebyeolsin', name: '하회별신굿탈놀이 정기공연', short: '별신굿', month: 4, days: '매주 수·토·일',
+    where: '하회마을 상설공연장', status: 'live', color: 'var(--andong-gold)',
+    blurb: '600년 전 그 가면이 다시 춤춘다.', emoji: '👹', signature: false, img: 'mask2' },
+  { id: 'jjimdak-fest', name: '안동찜닭 페스티벌', short: '찜닭축제', month: 6, days: '6.13 — 6.15',
+    where: '구시장 찜닭골목', status: 'upcoming', color: 'var(--andong-red)',
+    blurb: '간장·설탕·당면의 향연.', emoji: '🍲', signature: false, img: 'food' },
+  { id: 'doseong', name: '도산서원 선비문화축제', short: '선비축제', month: 10, days: '10.10 — 10.12',
+    where: '도산서원', status: 'upcoming', color: 'var(--andong-sage)',
+    blurb: '퇴계의 길을 따라 걷다.', emoji: '📜', signature: false, img: 'scholar' },
+  { id: 'firefly', name: '안동 반딧불이 축제', short: '반딧불이', month: 7, days: '7.4 — 7.6',
+    where: '청량산 일대', status: 'upcoming', color: 'var(--andong-sage)',
+    blurb: '여름밤 별과 반딧불이.', emoji: '✨', signature: false, img: 'firefly' },
+  { id: 'hahoenori', name: '하회마을 정월대보름 줄당기기', short: '줄당기기', month: 2, days: '음 1.15',
+    where: '하회마을', status: 'ended', color: 'var(--andong-gold)',
+    blurb: '풍년을 기원하는 마을 의례.', emoji: '🪢', signature: false, img: 'rope' },
+  { id: 'andong-eum', name: '안동음식문화축제', short: '음식축제', month: 11, days: '11.7 — 11.9',
+    where: '문화공원', status: 'upcoming', color: 'var(--andong-red)',
+    blurb: '간고등어부터 헛제사밥까지.', emoji: '🥢', signature: false, img: 'food2' },
+];
