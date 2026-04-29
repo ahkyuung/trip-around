@@ -4,10 +4,6 @@ import path from "path";
 export default defineConfig({
   test: {
     environment: "node",
-    environmentMatchGlobs: [
-      ["src/components/**/*.test.{ts,tsx}", "jsdom"],
-      ["src/app/**/*.test.{ts,tsx}", "jsdom"],
-    ],
     globals: true,
     setupFiles: [],
   },
