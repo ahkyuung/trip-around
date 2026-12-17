@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import QuizIntro from "@/components/quiz/QuizIntro";
 import QuizQuestion from "@/components/quiz/QuizQuestion";
 import QuizResult from "@/components/quiz/QuizResult";
@@ -16,12 +17,13 @@ const QuizPage = () => {
   const [step, setStep] = useState(0);
   const [scores, setScores] = useState<Record<TravelerType, number>>(INITIAL_SCORES);
   const { travelerType, setTravelerType } = useQuizStore();
+  const router = useRouter();
 
   const handleStart = () => setStage("questions");
 
   const handleSkip = () => {
     setTravelerType("MZ"); // default
-    window.location.href = "/home";
+    router.push("/home");
   };
 
   const handleSelect = (option: QuizOption) => {
